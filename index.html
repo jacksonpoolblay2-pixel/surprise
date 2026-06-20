@@ -36,7 +36,6 @@
             background-color: #000000;
         }
 
-        /* Estrutura das telas */
         .screen {
             position: absolute;
             top: 0;
@@ -62,7 +61,6 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* Divisórias com a estrela central */
         .divider {
             width: 100%;
             display: flex;
@@ -84,7 +82,6 @@
             text-shadow: 0 0 12px #ff0000;
         }
 
-        /* Efeito de Brilho Vermelho */
         .neon-text {
             color: #ff0000;
             text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.5);
@@ -115,15 +112,15 @@
             justify-content: center;
             align-items: center;
             width: 100%;
+            font-size: 100px; /* Caso a imagem suma, o emoji em texto fica gigante */
         }
 
         .emoji-img {
-            max-width: 180px;
+            max-width: 150px;
             height: auto;
             object-fit: contain;
         }
 
-        /* Botões da Capa */
         .btn-container {
             display: flex;
             gap: 25px;
@@ -146,7 +143,6 @@
             box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
         }
 
-        /* Botões de navegação menores (Siga / Volte) */
         .nav-btn-wrapper {
             width: 100%;
             display: flex;
@@ -176,7 +172,6 @@
         .align-right { align-items: flex-end; text-align: right; }
         .align-left { align-items: flex-start; text-align: left; }
 
-        /* Estrutura específica da tela de Erro */
         .error-layout {
             display: flex;
             flex-direction: column;
@@ -184,8 +179,8 @@
             height: 100%;
             width: 100%;
         }
-        .top-left { align-self: flex-start; max-width: 100px; }
-        .bottom-right { align-self: flex-end; max-width: 170px; margin-top: -20px; }
+        .top-left { align-self: flex-start; max-width: 90px; font-size: 70px; }
+        .bottom-right { align-self: flex-end; max-width: 140px; font-size: 100px; margin-top: -20px; }
 
     </style>
 </head>
@@ -197,7 +192,7 @@
             <div class="divider"><span class="star">✦</span></div>
             <h1 class="neon-text" style="margin-top: 15px;">Posso lhe convencer a namorar comigo com explicações de alto nível?</h1>
             <div class="emoji-box">
-                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Flushed%20Face.png" alt="Emoji Rosa Alternativo" class="emoji-img">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f498.png" alt="💘" class="emoji-img" onerror="this.style.display='none'; this.parentNode.innerText='💘'">
             </div>
             <div class="btn-container">
                 <button class="btn" onclick="changeScreen('tela-meudeus')">Claro</button>
@@ -210,9 +205,13 @@
             <div class="divider"></div>
             <div class="emoji-box">
                 <div class="error-layout">
-                    <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Thinking%20Face.png" alt="Emoji Confuso" class="emoji-img top-left">
+                    <div class="top-left">
+                        <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f914.png" alt="🤔" class="emoji-img" onerror="this.style.display='none'; this.parentNode.innerText='🤔'">
+                    </div>
                     <h1 class="neon-text" style="font-size: 26px; margin: 10px 0;">Infelizmente essa função não existe. Que tristeza ein kkkkkkkk</h1>
-                    <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Shrugging.png" alt="Emoji Fazer O que" class="emoji-img bottom-right">
+                    <div class="bottom-right">
+                        <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f937.png" alt="🤷" class="emoji-img" onerror="this.style.display='none'; this.parentNode.innerText='🤷'">
+                    </div>
                 </div>
             </div>
             <div class="nav-btn-wrapper align-left">
@@ -226,7 +225,7 @@
             <div class="divider"><span class="star">✦</span></div>
             <h1 class="neon-text huge-text">Meu Deus</h1>
             <div class="emoji-box">
-                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Face%20with%20Open%20Mouth.png" alt="Emoji Espantado" class="emoji-img">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f632.png" alt="😲" class="emoji-img" onerror="this.style.display='none'; this.parentNode.innerText='😲'">
             </div>
             <div class="nav-btn-wrapper align-right">
                 <span class="arrow">→</span>
@@ -240,7 +239,7 @@
             <div class="divider"><span class="star">✦</span></div>
             <h1 class="neon-text huge-text" style="font-size: 45px; margin-top: 10px;">Motivo 1.</h1>
             <div class="emoji-box">
-                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Flushed%20Face.png" alt="Emoji Romântico" class="emoji-img">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f498.png" alt="💘" class="emoji-img" onerror="this.style.display='none'; this.parentNode.innerText='💘'">
             </div>
             <div class="nav-btn-wrapper align-right">
                 <span class="arrow">→</span>
