@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicações de Alto Nível</title>
+    <style>
+        /* Configurações Gerais sem bordas brancas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Impact', sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ff0000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container do Celular (Responsivo) */
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 892px;
+            position: relative;
+            overflow: hidden;
+            background-color: #000000;
+        }
+
+        /* Estrutura de Telas e Animação de Deslizar */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 25px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .screen.exit {
+            transform: translateX(-100%);
+        }
+
+        /* Linhas Vermelhas Estilizadas com Estrela */
+        .divider {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #ff0000;
+        }
+
+        .star {
+            color: #ff0000;
+            font-size: 14px;
+            margin: 0 10px;
+            text-shadow: 0 0 8px #ff0000;
+        }
+
+        /* Efeito Neon nos Textos */
+        .neon-text {
+            color: #ff0000;
+            text-shadow: 0 0 12px rgba(255, 0, 0, 0.9), 0 0 20px rgba(255, 0, 0, 0.6);
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 24px;
+            line-height: 1.4;
+            letter-spacing: 1px;
+        }
+
+        .huge-text {
+            font-size: 48px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        /* Área dos Emojis */
+        .emoji-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .emoji-img {
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        /* Botões Estilizados */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: #300000;
+            color: #ff0000;
+            border: 1px solid #ff0000;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            text-shadow: 0 0 5px #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+            transition: background 0.2s;
+        }
+
+        .btn:active {
+            background-color: #500000;
+        }
+
+        /* Botões de Navegação Direcionais (Siga / Volte) */
+        .nav-btn-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .nav-btn {
+            background-color: #250101;
+            color: #ff0000;
+            border: none;
+            padding: 8px 25px;
+            font-size: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: fit-content;
+            text-shadow: 0 0 5px #ff0000;
+            text-transform: uppercase;
+        }
+
+        .arrow {
+            font-size: 20px;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .align-right {
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .align-left {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        /* Layout específico da tela de Erro */
+        .error-emojis {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+        }
+        .top-left { align-self: flex-start; max-width: 90px; }
+        .bottom-right { align-self: flex-end; max-width: 160px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <div class="screen active" id="tela-capa">
+            <div class="divider"><span class="star">✦</span></div>
+            <h1 class="neon-text">Posso lhe convencer a namorar comigo com explicações de alto nível?</h1>
+            <div class="emoji-box">
+                <img src="rosa.png" alt="Emoji Rosa" class="emoji-img">
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="navigateTo('tela-capa', 'tela-meudeus')">Claro</button>
+                <button class="btn" onclick="navigateTo('tela-capa', 'tela-erro')">Não, but</button>
+            </div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="screen" id="tela-erro">
+            <div class="divider"></div>
+            <div class="emoji-box" style="flex-direction: column; justify-content: flex-start;">
+                <div class="error-emojis">
+                    <img src="confuso.png" alt="Emoji Confuso" class="emoji-img top-left">
+                    <h1 class="neon-text" style="font-size: 20px; margin: 20px 0;">Infelizmente essa função não existe. Que tristeza ein kkkkkkkk</h1>
+                    <img src="fazer_oque.png" alt="Emoji Dar de Ombros" class="emoji-img bottom-right">
+                </div>
+            </div>
+            <div class="nav-btn-wrapper align-left">
+                <span class="arrow">←</span>
+                <button class="nav-btn" onclick="navigateBack('tela-erro', 'tela-capa')">Volte</button>
+            </div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="screen" id="tela-meudeus">
+            <div class="divider"><span class="star">✦</span></div>
+            <h1 class="neon-text huge-text">Meu Deus</h1>
+            <div class="emoji-box">
+                <img src="espantado.png" alt="Emoji Espantado" class="emoji-img">
+            </div>
+            <div class="nav-btn-wrapper align-right">
+                <span class="arrow">→</span>
+                <button class="nav-btn" onclick="navigateTo('tela-meudeus', 'tela-motivo1')">Siga</button>
+            </div>
+            <p class="neon-text">Você realmente deixou sem nem pensar duas vezes</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="screen" id="tela-motivo1">
+            <div class="divider"><span class="star">✦</span></div>
+            <h1 class="neon-text huge-text" style="font-size: 32px;">Motivo 1.</h1>
+            <div class="emoji-box">
+                <img src="rosa.png" alt="Emoji Rosa" class="emoji-img">
+            </div>
+            <div class="nav-btn-wrapper align-right">
+                <span class="arrow">→</span>
+                <button class="nav-btn">Siga</button>
+            </div>
+            <p class="neon-text" style="font-size: 13px;">Eu sou uma pessoa muito romântica, como você já percebeu. Ou seja, você sempre se sentirá amada e será uma pessoa muito feliz.</p>
+            <div class="divider"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function navigateTo(currentId, nextId) {
+            const currentScreen = document.getElementById(currentId);
+            const nextScreen = document.getElementById(nextId);
+
+            currentScreen.classList.add('exit');
+            currentScreen.classList.remove('active');
+
+            nextScreen.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                nextScreen.classList.add('active');
+            }, 50);
+        }
+
+        function navigateBack(currentId, prevId) {
+            const currentScreen = document.getElementById(currentId);
+            const prevScreen = document.getElementById(prevId);
+
+            currentScreen.classList.remove('active');
+            
+            prevScreen.classList.remove('exit');
+            prevScreen.classList.add('active');
+        }
+    </script>
+</body>
+</html>
